@@ -66,7 +66,8 @@ export function mountRobotScene(root: HTMLElement) {
     ticks.push(Math.cos(a) * r0, 0.01, Math.sin(a) * r0, Math.cos(a) * r1, 0.01, Math.sin(a) * r1);
   }
   tickGeo.setAttribute('position', new THREE.Float32BufferAttribute(ticks, 3));
-  scene.add(new THREE.LineSegments(tickGeo, new THREE.LineBasicMaterial({ color: TEAL, transparent: true, opacity: 0.4 })));
+  const tickMat = new THREE.LineBasicMaterial({ color: TEAL, transparent: true, opacity: 0.4 });
+  scene.add(new THREE.LineSegments(tickGeo, tickMat));
 
   // ---------- robot arm ----------
   const metal = new THREE.MeshStandardMaterial({ color: 0x1a222c, metalness: 0.85, roughness: 0.35 });
@@ -380,10 +381,18 @@ export function mountRobotScene(root: HTMLElement) {
       let d = (ang[i] + sweepA) % (Math.PI * 2);
       if (d < 0) d += Math.PI * 2;
       const glow = Math.exp(-d * 1.4);
-      const base = 0.12;
-      col[i * 3] = base * 0.4 + glow * 0.37;
-      col[i * 3 + 1] = base + glow * 0.9;
-      col[i * 3 + 2] = base * 0.95 + glow * 0.82;
+      if (light) {
+        // dark points on a light background, teal where the beam just passed
+        const b = 0.55 - glow * 0.25;
+        col[i * 3] = b * (1 - glow) + 0.04 * glow;
+        col[i * 3 + 1] = b * (1 - glow) + 0.54 * glow;
+        col[i * 3 + 2] = b * (1 - glow) + 0.49 * glow;
+      } else {
+        const base = 0.12;
+        col[i * 3] = base * 0.4 + glow * 0.37;
+        col[i * 3 + 1] = base + glow * 0.9;
+        col[i * 3 + 2] = base * 0.95 + glow * 0.82;
+      }
     }
     cloudGeo.attributes.color.needsUpdate = true;
 
@@ -413,6 +422,33 @@ export function mountRobotScene(root: HTMLElement) {
       root.dataset.mode = tracking ? 'track' : 'auto';
     }
   };
+
+  // ---------- theme ----------
+  let light = false;
+  const applyTheme = () => {
+    light = document.documentElement.dataset.theme === 'light';
+    const teal = light ? 0x0b8a7c : TEAL;
+    (scene.fog as THREE.FogExp2).color.set(light ? 0xf3f5f7 : 0x07090c);
+    const gm = grid.material as THREE.LineBasicMaterial;
+    gm.opacity = light ? 0.35 : 0.55;
+    grid.geometry.dispose();
+    const g2 = new THREE.GridHelper(24, 48, light ? 0x7fb8b0 : 0x1f5f57, light ? 0xc9d6dc : 0x12262a);
+    grid.geometry = g2.geometry;
+    (reach.material as THREE.MeshBasicMaterial).color.set(teal);
+    tickMat.color.set(teal);
+    edgeMat.color.set(teal);
+    edgeMat.opacity = light ? 0.4 : 0.55;
+    (sweep.material as THREE.MeshBasicMaterial).color.set(teal);
+    const cm = cloud.material as THREE.PointsMaterial;
+    cm.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
+    cm.opacity = light ? 0.7 : 0.9;
+    cm.needsUpdate = true;
+    bloom.strength = light ? 0.18 : 0.75;
+    renderer.toneMappingExposure = light ? 0.95 : 1.05;
+    if (reduced) for (let i = 0; i < 2; i++) step(0, 1 / 30);
+  };
+  document.addEventListener('themechange', applyTheme);
+  applyTheme();
 
   if (reduced) {
     // one settled static frame

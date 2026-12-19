@@ -79,8 +79,8 @@ import { url } from '../lib/posts';
     inset: 0;
     pointer-events: none;
     background:
-      linear-gradient(90deg, rgba(7,9,12,.92) 0%, rgba(7,9,12,.55) 38%, transparent 62%),
-      linear-gradient(0deg, rgba(7,9,12,.95) 0%, transparent 35%);
+      linear-gradient(90deg, rgba(var(--bg-rgb),.92) 0%, rgba(var(--bg-rgb),.55) 38%, transparent 62%),
+      linear-gradient(0deg, rgba(var(--bg-rgb),.95) 0%, transparent 35%);
   }
 
   .hud { position: absolute; z-index: 2; font-size: 11px; color: var(--muted); letter-spacing: .04em; pointer-events: none; }
@@ -94,7 +94,7 @@ import { url } from '../lib/posts';
 
   .tr {
     top: 24px; right: 24px;
-    background: rgba(10, 14, 19, .72);
+    background: var(--hud-bg);
     border: 1px solid var(--line);
     padding: 12px 14px;
     backdrop-filter: blur(6px);
@@ -117,7 +117,7 @@ import { url } from '../lib/posts';
     font-weight: 700;
     letter-spacing: -0.02em;
     line-height: .92;
-    background: linear-gradient(100deg, #ffffff 0%, #d8dfe9 45%, var(--signal) 100%);
+    background: var(--brand-grad);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;

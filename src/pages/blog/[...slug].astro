@@ -51,11 +51,11 @@ const { Content } = await render(post);
   .prose :global(h2) { font-size: 30px; margin: 56px 0 16px; }
   .prose :global(h2)::before { content: '## '; color: var(--accent); font-family: var(--f-mono); font-size: .7em; }
   .prose :global(h3) { font-size: 22px; margin: 36px 0 12px; }
-  .prose :global(p) { margin: 0 0 20px; color: #c3ccd8; }
+  .prose :global(p) { margin: 0 0 20px; color: var(--text-2); }
   .prose :global(strong) { color: var(--text); }
   .prose :global(a) { color: var(--signal); border-bottom: 1px solid rgba(94,230,208,.35); }
   .prose :global(a:hover) { border-color: var(--signal); }
-  .prose :global(ul), .prose :global(ol) { padding-left: 22px; margin: 0 0 20px; color: #c3ccd8; }
+  .prose :global(ul), .prose :global(ol) { padding-left: 22px; margin: 0 0 20px; color: var(--text-2); }
   .prose :global(li::marker) { color: var(--accent); }
   .prose :global(blockquote) { margin: 28px 0; padding: 4px 20px; border-left: 2px solid var(--accent); color: var(--muted); background: var(--accent-soft); }
   .prose :global(code) { font-family: var(--f-mono); font-size: .86em; background: var(--panel); border: 1px solid var(--line); padding: 1px 6px; }

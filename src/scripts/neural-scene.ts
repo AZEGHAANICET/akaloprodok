@@ -74,7 +74,8 @@ export function mountNeuralScene(root: HTMLElement) {
   });
   const edgeGeo = new THREE.BufferGeometry();
   edgeGeo.setAttribute('position', new THREE.BufferAttribute(ePos, 3));
-  net.add(new THREE.LineSegments(edgeGeo, new THREE.LineBasicMaterial({ color: TEAL, transparent: true, opacity: 0.09, blending: THREE.AdditiveBlending, depthWrite: false })));
+  const edgeMat = new THREE.LineBasicMaterial({ color: TEAL, transparent: true, opacity: 0.09, blending: THREE.AdditiveBlending, depthWrite: false });
+  net.add(new THREE.LineSegments(edgeGeo, edgeMat));
 
   // layer frames
   layers.forEach((L, li) => {
@@ -195,6 +196,21 @@ export function mountNeuralScene(root: HTMLElement) {
 
     renderer.render(scene, camera);
   };
+
+  // ---------- theme ----------
+  const applyTheme = () => {
+    const light = document.documentElement.dataset.theme === 'light';
+    const mode = light ? THREE.NormalBlending : THREE.AdditiveBlending;
+    for (const m of [edgeMat, nodePts.material as THREE.PointsMaterial, pulsePts.material as THREE.PointsMaterial]) {
+      m.blending = mode;
+      m.needsUpdate = true;
+    }
+    edgeMat.color.set(light ? 0x0b8a7c : TEAL);
+    edgeMat.opacity = light ? 0.16 : 0.09;
+    if (reduced) step();
+  };
+  document.addEventListener('themechange', applyTheme);
+  applyTheme();
 
   if (reduced) {
     nodes.forEach((_, i) => (activation[i] = Math.random() * 0.8));
