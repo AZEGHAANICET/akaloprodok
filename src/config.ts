@@ -3,12 +3,13 @@ export const SITE = {
   name: 'AKALOPRODOK',
   fullName: 'AZEGHA KAMWOUA ANICET LOIC',
   role: 'AI & Data Engineer',
-  tagline: 'I build AI agents and data platforms — and I’m learning robotics in public to give them a body.',
+  tagline: 'I ship AI agents and data platforms that actually run in prod. Now teaching them to move — learning robotics in public.',
   description:
     'AI & Data Engineer — notes on AI agents, transformers, data architecture, data pipelines, and a public robotics learning log.',
   email: 'loicanicetazegha@gmail.com',
   github: 'https://github.com/AZEGHAANICET',
-  linkedin: 'https://www.linkedin.com/',
+  linkedin: 'https://www.linkedin.com/in/anicet-azegha/',
+  instagram: 'https://instagram.com/anicet.loic',
   scholar: 'https://scholar.google.com/',
   location: 'Earth, 1 g',
 };
@@ -73,4 +74,11 @@ export const PROJECTS = [
 export const STACK = [
   'Python', 'PyTorch', 'Hugging Face', 'LangGraph', 'Spark', 'Kafka',
   'Databricks', 'Airflow', 'SQL', 'Docker', 'ROS 2', 'Three.js',
+];
+
+export const NOW = [
+  { k: 'building', v: 'multi-agent systems on top of LLMs' },
+  { k: 'scaling', v: 'streaming data pipelines → lakehouse' },
+  { k: 'learning', v: 'robotics: kinematics, ROS 2, sim' },
+  { k: 'open to', v: 'collabs, hard problems, good coffee' },
 ];

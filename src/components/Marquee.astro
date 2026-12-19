@@ -1,0 +1,52 @@
+---
+const items = [
+  'SHIPPING AI AGENTS',
+  'TRANSFORMERS IN PROD',
+  'DATA PIPELINES AT SCALE',
+  'LAKEHOUSE ARCHITECTURE',
+  'LEARNING ROBOTICS IN PUBLIC',
+  'BUILD > TALK',
+  'EMBODIED AI',
+];
+---
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    {[0, 1].map(() => (
+      <div class="group">
+        {items.map((t) => (
+          <span class="item">{t}<span class="star">✦</span></span>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .marquee {
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+    border-block: 1px solid var(--line);
+    background: var(--accent);
+    color: #0a0a0a;
+    transform: rotate(-1.2deg) scale(1.02);
+    margin: -14px 0 0;
+    box-shadow: 0 10px 40px -10px var(--accent);
+  }
+  .track { display: flex; width: max-content; animation: scroll 38s linear infinite; }
+  .group { display: flex; }
+  .item {
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: clamp(16px, 2vw, 22px);
+    letter-spacing: .04em;
+    padding: 12px 0;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+  }
+  .star { margin: 0 28px; font-size: .8em; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+  .marquee:hover .track { animation-play-state: paused; }
+</style>
