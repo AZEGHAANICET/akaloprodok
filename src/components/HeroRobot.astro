@@ -46,6 +46,7 @@ import { url } from '../lib/posts';
       <span class="brand">{SITE.name}</span>
       <span class="line">Data <i>→</i> Models <i>→</i> Agents <i>→</i> <em>Action</em><span class="blink">_</span></span>
     </h1>
+    <p class="who mono reveal" style="animation-delay:.25s">{SITE.fullName}</p>
     <p class="lead reveal" style="animation-delay:.3s">{SITE.tagline}</p>
     <div class="cta reveal" style="animation-delay:.4s">
       <a class="btn primary" href={url("/blog")}>Read the logs →</a>
@@ -125,6 +126,7 @@ import { url } from '../lib/posts';
   .line { display: block; margin-top: 18px; font-size: clamp(20px, 2.6vw, 30px); font-weight: 500; color: var(--muted); }
   .line i { font-style: normal; color: var(--dim); }
   .line em { font-style: normal; color: var(--accent); }
+  .who { margin: 18px 0 0; font-size: 13px; letter-spacing: .14em; color: var(--muted); }
   .lead { max-width: 520px; color: var(--muted); font-size: 18px; margin: 20px 0 32px; }
   .cta { display: flex; gap: 12px; flex-wrap: wrap; }
 

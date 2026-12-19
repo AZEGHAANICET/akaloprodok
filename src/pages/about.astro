@@ -9,6 +9,8 @@ import { SITE, RESEARCH, STACK } from '../config';
     <h1>{SITE.name}<span class="blink">_</span></h1>
 
     <pre class="term mono"><span class="c">// identity.yaml</span>
+<span class="k">name</span>:      <span class="v">{SITE.fullName}</span>
+<span class="k">alias</span>:     <span class="v">{SITE.name}</span>
 <span class="k">role</span>:      <span class="v">{SITE.role}</span>
 <span class="k">focus</span>:     <span class="v">[{RESEARCH.map((r) => r.title).join(', ')}]</span>
 <span class="k">location</span>:  <span class="v">{SITE.location}</span>

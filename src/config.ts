@@ -1,11 +1,12 @@
 // Edit this file to make the site yours.
 export const SITE = {
   name: 'AKALOPRODOK',
+  fullName: 'AZEGHA KAMWOUA ANICET LOIC',
   role: 'AI & Data Engineer',
   tagline: 'I build AI agents and data platforms — and I’m learning robotics in public to give them a body.',
   description:
     'AI & Data Engineer — notes on AI agents, transformers, data architecture, data pipelines, and a public robotics learning log.',
-  email: 'you@example.com',
+  email: 'loicanicetazegha@gmail.com',
   github: 'https://github.com/AZEGHAANICET',
   linkedin: 'https://www.linkedin.com/',
   scholar: 'https://scholar.google.com/',
