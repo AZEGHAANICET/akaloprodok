@@ -6,6 +6,8 @@ export default defineConfig({
   site: 'https://azeghaanicet.github.io',
   base: '/akaloprodok',
   trailingSlash: 'ignore',
+  build: { assets: 'assets' },
+  devToolbar: { enabled: false },
   markdown: {
     shikiConfig: { theme: 'github-dark-dimmed' },
   },

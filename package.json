@@ -1,5 +1,5 @@
 {
-  "name": "mad-metal",
+  "name": "akaloprodok",
   "type": "module",
   "version": "0.0.1",
   "engines": {
@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/scrub.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
