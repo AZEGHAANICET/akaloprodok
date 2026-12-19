@@ -1,11 +1,118 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import HeroRobot from '../components/HeroRobot.astro';
+import NeuralPanel from '../components/NeuralPanel.astro';
+import PostList from '../components/PostList.astro';
+import { RESEARCH, PROJECTS } from '../config';
+import { getPosts, url } from '../lib/posts';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const posts = (await getPosts()).slice(0, 5);
 ---
 
 <Layout>
-	<Welcome />
+  <HeroRobot />
+
+  <section class="section wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Research vectors</span>
+        <h2>What I'm working on.</h2>
+      </div>
+      <span class="meta">{RESEARCH.length} active threads</span>
+    </div>
+    <div class="cards">
+      {RESEARCH.map((r) => (
+        <article class="card" data-tilt>
+          <div class="card-top mono"><span class="id">{r.id}</span><span class="glyph">◢</span></div>
+          <h3>{r.title}</h3>
+          <p>{r.body}</p>
+          <div class="tags">{r.tags.map((t) => <span class="tag">{t}</span>)}</div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <NeuralPanel />
+
+  <section class="section wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Research logs</span>
+        <h2>Latest entries.</h2>
+      </div>
+      <a class="meta" href={url('/blog')}>all logs →</a>
+    </div>
+    <PostList posts={posts} />
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Systems</span>
+        <h2>Projects & builds.</h2>
+      </div>
+    </div>
+    <div class="projects">
+      {PROJECTS.map((p) => (
+        <a class="proj bracket" href={p.href} data-tilt>
+          <div class="proj-top mono">
+            <span>{p.name}</span>
+            <span class:list={['st', p.status.toLowerCase().replace('&', '')]}>{p.status}</span>
+          </div>
+          <p>{p.body}</p>
+          <div class="tags">{p.stack.map((s) => <span class="tag">{s}</span>)}</div>
+        </a>
+      ))}
+    </div>
+  </section>
 </Layout>
+
+<script>
+  // subtle 3D tilt on cards
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll<HTMLElement>('.card[data-tilt], .proj[data-tilt]').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transform = `perspective(800px) rotateX(${-y * 8}deg) rotateY(${x * 10}deg) translateZ(6px)`;
+        el.style.setProperty('--mx', `${(x + 0.5) * 100}%`);
+        el.style.setProperty('--my', `${(y + 0.5) * 100}%`);
+      });
+      el.addEventListener('pointerleave', () => (el.style.transform = ''));
+    });
+  }
+</script>
+
+<style>
+  .cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .card, .proj {
+    position: relative;
+    border: 1px solid var(--line);
+    background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 0%), rgba(94,230,208,.08), transparent 60%), var(--panel);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform .2s ease-out, border-color .25s;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .card:hover, .proj:hover { border-color: var(--line-2); }
+  .card-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--dim); }
+  .card:hover .id, .card:hover .glyph { color: var(--accent); }
+  .card h3 { font-size: 21px; transform: translateZ(20px); }
+  .card p, .proj p { color: var(--muted); font-size: 15px; margin: 0; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .proj-top { display: flex; justify-content: space-between; align-items: center; font-size: 15px; color: var(--text); }
+  .st { font-size: 10px; letter-spacing: .12em; padding: 2px 8px; border: 1px solid currentColor; }
+  .st.active { color: var(--ok); }
+  .st.rd { color: var(--signal); }
+  .st.planned { color: var(--dim); }
+  .st.learning { color: var(--accent); }
+
+  @media (max-width: 1100px) { .cards { grid-template-columns: repeat(2, 1fr); } .projects { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .cards { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,26 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts } from '../../lib/posts';
+
+const posts = await getPosts();
+---
+
+<Layout title="Research logs">
+  <section class="wrap head">
+    <span class="eyebrow">/var/log/research</span>
+    <h1>Research logs<span class="blink">_</span></h1>
+    <p>Experiments, failures, papers and field notes on AI, data and robotics.</p>
+    <span class="count mono">{posts.length} entr{posts.length === 1 ? 'y' : 'ies'} indexed</span>
+  </section>
+  <section class="wrap">
+    <PostList posts={posts} />
+  </section>
+</Layout>
+
+<style>
+  .head { padding: 96px 0 48px; }
+  h1 { font-size: clamp(44px, 7vw, 84px); margin: 18px 0 16px; }
+  .head p { color: var(--muted); font-size: 18px; max-width: 560px; margin: 0 0 20px; }
+  .count { font-size: 12px; color: var(--dim); }
+</style>

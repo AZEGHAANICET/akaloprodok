@@ -1,0 +1,41 @@
+---
+import { SITE } from '../config';
+const build = new Date().toISOString().slice(0, 16).replace('T', ' ');
+const year = new Date().getFullYear();
+---
+
+<footer class="ftr">
+  <div class="wrap grid">
+    <div>
+      <p class="big">Let's build AI that <span class="hl">acts</span>.</p>
+      <a class="mail mono" href={`mailto:${SITE.email}`}>{SITE.email} ↗</a>
+    </div>
+    <ul class="links mono">
+      <li><a href={SITE.github} target="_blank" rel="noopener">github</a></li>
+      <li><a href={SITE.scholar} target="_blank" rel="noopener">scholar</a></li>
+      <li><a href={SITE.linkedin} target="_blank" rel="noopener">linkedin</a></li>
+    </ul>
+  </div>
+  <div class="bar mono">
+    <div class="wrap bar-row">
+      <span><span class="ok">●</span> SYS NOMINAL</span>
+      <span>BUILD {build} UTC</span>
+      <span>© {year} {SITE.name}</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ftr { margin-top: 120px; border-top: 1px solid var(--line); position: relative; z-index: 1; background: var(--bg-2); }
+  .grid { display: flex; justify-content: space-between; align-items: end; gap: 32px; padding: 56px 0; flex-wrap: wrap; }
+  .big { font-family: var(--f-display); font-size: clamp(26px, 3.6vw, 40px); margin: 0 0 14px; font-weight: 600; }
+  .hl { color: var(--accent); }
+  .mail { color: var(--signal); font-size: 14px; }
+  .mail:hover { text-decoration: underline; }
+  .links { list-style: none; display: flex; gap: 24px; padding: 0; margin: 0; font-size: 13px; }
+  .links a { color: var(--muted); }
+  .links a:hover { color: var(--text); }
+  .bar { border-top: 1px solid var(--line); font-size: 11px; letter-spacing: .1em; color: var(--dim); }
+  .bar-row { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; flex-wrap: wrap; }
+  .ok { color: var(--ok); }
+</style>

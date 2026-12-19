@@ -1,0 +1,66 @@
+---
+import { render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { getPosts, readingTime, fmtDate, url, type Post } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: Post };
+const { Content } = await render(post);
+---
+
+<Layout title={post.data.title} description={post.data.description}>
+  <article class="wrap post">
+    <a class="back mono" href={url('/blog')}>← /logs</a>
+    <header>
+      <div class="meta mono">
+        <time datetime={post.data.pubDate.toISOString()}>{fmtDate(post.data.pubDate)}</time>
+        <span>·</span>
+        <span>{readingTime(post)} min read</span>
+      </div>
+      <h1>{post.data.title}</h1>
+      <p class="lead">{post.data.description}</p>
+      <div class="tags">{post.data.tags.map((t) => <span class="tag">#{t}</span>)}</div>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+    <footer class="end mono">
+      <span>// EOF</span>
+      <a href={url('/blog')}>back to logs →</a>
+    </footer>
+  </article>
+</Layout>
+
+<style>
+  .post { max-width: 760px; padding: 72px 0 0; }
+  .back { font-size: 13px; color: var(--muted); }
+  .back:hover { color: var(--accent); }
+  header { padding: 40px 0 36px; border-bottom: 1px solid var(--line); margin-bottom: 40px; }
+  .meta { display: flex; gap: 10px; font-size: 12px; color: var(--dim); }
+  h1 { font-size: clamp(36px, 6vw, 60px); margin: 18px 0 16px; }
+  .lead { color: var(--muted); font-size: 19px; margin: 0 0 20px; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .end { display: flex; justify-content: space-between; margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--dim); }
+  .end a { color: var(--signal); }
+
+  .prose { font-size: 17.5px; line-height: 1.8; }
+  .prose :global(h2) { font-size: 30px; margin: 56px 0 16px; }
+  .prose :global(h2)::before { content: '## '; color: var(--accent); font-family: var(--f-mono); font-size: .7em; }
+  .prose :global(h3) { font-size: 22px; margin: 36px 0 12px; }
+  .prose :global(p) { margin: 0 0 20px; color: #c3ccd8; }
+  .prose :global(strong) { color: var(--text); }
+  .prose :global(a) { color: var(--signal); border-bottom: 1px solid rgba(94,230,208,.35); }
+  .prose :global(a:hover) { border-color: var(--signal); }
+  .prose :global(ul), .prose :global(ol) { padding-left: 22px; margin: 0 0 20px; color: #c3ccd8; }
+  .prose :global(li::marker) { color: var(--accent); }
+  .prose :global(blockquote) { margin: 28px 0; padding: 4px 20px; border-left: 2px solid var(--accent); color: var(--muted); background: var(--accent-soft); }
+  .prose :global(code) { font-family: var(--f-mono); font-size: .86em; background: var(--panel); border: 1px solid var(--line); padding: 1px 6px; }
+  .prose :global(pre) { font-family: var(--f-mono); font-size: 14px; line-height: 1.65; padding: 20px; border: 1px solid var(--line); overflow-x: auto; margin: 0 0 24px; }
+  .prose :global(pre code) { background: none; border: 0; padding: 0; font-size: inherit; }
+  .prose :global(hr) { border: 0; border-top: 1px dashed var(--line-2); margin: 48px 0; }
+  .prose :global(img) { max-width: 100%; border: 1px solid var(--line); }
+</style>

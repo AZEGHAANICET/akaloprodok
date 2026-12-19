@@ -1,0 +1,62 @@
+---
+import { STACK } from '../config';
+---
+
+<section class="section wrap">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">Model // forward pass</span>
+      <h2>From data to action.</h2>
+    </div>
+    <span class="meta">click the network to inject a batch</span>
+  </div>
+
+  <div class="grid">
+    <div class="viz bracket" data-neural>
+      <canvas aria-label="3D neural network visualization with activations flowing between layers"></canvas>
+      <div class="labels mono" aria-hidden="true">
+        <span>data</span><span>embed</span><span>attn</span><span>agent</span><span class="act">action</span>
+      </div>
+    </div>
+
+    <div class="side">
+      <p>
+        Everything I build follows the same flow: data is ingested and structured by pipelines,
+        transformers turn it into representations, agents reason and plan over them — and embodied
+        systems turn decisions into actions in the real world.
+      </p>
+      <dl class="mono">
+        <div><dt>data</dt><dd>pipelines · lakehouse</dd></div>
+        <div><dt>model</dt><dd>transformers</dd></div>
+        <div><dt>reasoning</dt><dd>AI agents · tools</dd></div>
+        <div><dt>action</dt><dd>embodied AI · learning</dd></div>
+      </dl>
+      <div class="stack">
+        {STACK.map((s) => <span class="tag">{s}</span>)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { mountNeuralScene } from '../scripts/neural-scene';
+  const el = document.querySelector<HTMLElement>('[data-neural]');
+  if (el) {
+    try { mountNeuralScene(el); } catch (err) { console.warn('WebGL unavailable', err); }
+  }
+</script>
+
+<style>
+  .grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 40px; align-items: center; }
+  .viz { position: relative; height: 440px; border: 1px solid var(--line); background: radial-gradient(ellipse at center, rgba(94,230,208,.06), transparent 70%), var(--bg-2); cursor: pointer; }
+  .viz canvas { width: 100%; height: 100%; display: block; }
+  .labels { position: absolute; left: 16px; right: 16px; bottom: 12px; display: flex; justify-content: space-between; font-size: 11px; color: var(--dim); letter-spacing: .1em; text-transform: uppercase; pointer-events: none; }
+  .labels .act { color: var(--accent); }
+  .side p { color: var(--muted); margin: 0 0 24px; font-size: 17px; }
+  dl { margin: 0 0 24px; border-top: 1px solid var(--line); font-size: 13px; }
+  dl div { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  dt { color: var(--dim); }
+  dd { margin: 0; color: var(--text); }
+  .stack { display: flex; flex-wrap: wrap; gap: 6px; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; gap: 28px; } .viz { height: 320px; } .labels { font-size: 10px; } }
+</style>

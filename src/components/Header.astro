@@ -1,0 +1,80 @@
+---
+import { SITE } from '../config';
+import { url } from '../lib/posts';
+
+const links = [
+  { href: '/', label: 'index', n: '00' },
+  { href: '/blog', label: 'logs', n: '01' },
+  { href: '/about', label: 'about', n: '02' },
+];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const path = Astro.url.pathname.replace(base, '').replace(/\/$/, '') || '/';
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<header class="hdr">
+  <div class="wrap row">
+    <a href={url("/")} class="logo" aria-label="Home">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="25" height="25" fill="none" stroke="currentColor" stroke-opacity=".35" />
+        <path d="M6 20 L11 12 L19 9" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="square" />
+        <circle cx="6" cy="20" r="2" fill="var(--signal)" />
+        <circle cx="11" cy="12" r="2" fill="var(--signal)" />
+        <circle cx="19" cy="9" r="2" fill="var(--accent)" />
+      </svg>
+      <span class="name">{SITE.name}</span>
+      <span class="sep">/</span>
+      <span class="role">ai.data.lab</span>
+    </a>
+
+    <nav aria-label="Main">
+      {links.map((l) => (
+        <a href={url(l.href)} class:list={['nav', { active: isActive(l.href) }]}>
+          <span class="n">{l.n}</span>{l.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="status" aria-hidden="true">
+      <span class="dot"></span>ONLINE
+    </div>
+  </div>
+</header>
+
+<style>
+  .hdr {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid var(--line);
+    background: rgba(7, 9, 12, 0.82);
+    backdrop-filter: blur(10px);
+  }
+  .row { display: flex; align-items: center; gap: 28px; height: 60px; }
+  .logo { display: flex; align-items: center; gap: 10px; color: var(--text); font-family: var(--f-mono); font-size: 14px; }
+  .name { font-weight: 600; }
+  .sep { color: var(--dim); }
+  .role { color: var(--muted); }
+  nav { display: flex; gap: 4px; margin-left: auto; }
+  .nav {
+    font-family: var(--f-mono);
+    font-size: 13px;
+    color: var(--muted);
+    padding: 6px 12px;
+    border: 1px solid transparent;
+    transition: color .2s, border-color .2s;
+  }
+  .nav .n { color: var(--dim); margin-right: 6px; font-size: 11px; }
+  .nav:hover { color: var(--text); }
+  .nav.active { color: var(--text); border-color: var(--line-2); }
+  .nav.active .n { color: var(--accent); }
+  .status { font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; color: var(--ok); display: flex; align-items: center; gap: 8px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .35; } }
+  @media (max-width: 720px) {
+    .role, .sep, .status { display: none; }
+    .row { gap: 12px; }
+    .nav { padding: 6px 8px; }
+    .nav .n { display: none; }
+  }
+</style>

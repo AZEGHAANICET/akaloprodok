@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE, RESEARCH, STACK } from '../config';
+---
+
+<Layout title="About">
+  <section class="wrap about">
+    <span class="eyebrow">$ whoami</span>
+    <h1>{SITE.name}<span class="blink">_</span></h1>
+
+    <pre class="term mono"><span class="c">// identity.yaml</span>
+<span class="k">role</span>:      <span class="v">{SITE.role}</span>
+<span class="k">focus</span>:     <span class="v">[{RESEARCH.map((r) => r.title).join(', ')}]</span>
+<span class="k">location</span>:  <span class="v">{SITE.location}</span>
+<span class="k">stack</span>:     <span class="v">[{STACK.slice(0, 6).join(', ')}, …]</span>
+<span class="k">status</span>:    <span class="ok">building · learning robotics</span></pre>
+
+    <div class="text">
+      <p>
+        I'm an <strong>AI &amp; Data Engineer</strong>: I design data architectures and pipelines, and build
+        AI agents and transformer-based systems on top of them. I'm now <strong>learning robotics</strong>,
+        to take these systems from the cloud into the physical world.
+      </p>
+      <p>
+        This site is my lab notebook: what I build, what I read, and my robotics learning journey —
+        written in public, mistakes included.
+      </p>
+      <div class="links mono">
+        <a class="btn primary" href={`mailto:${SITE.email}`}>contact →</a>
+        <a class="btn" href={SITE.github} target="_blank" rel="noopener">github</a>
+        <a class="btn" href={SITE.scholar} target="_blank" rel="noopener">scholar</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .about { padding: 96px 0 0; max-width: 820px; }
+  h1 { font-size: clamp(44px, 8vw, 92px); margin: 18px 0 36px; }
+  .term { background: var(--panel); border: 1px solid var(--line); padding: 24px; font-size: 14px; line-height: 1.9; overflow-x: auto; margin: 0 0 40px; }
+  .c { color: var(--dim); }
+  .k { color: var(--signal); }
+  .v { color: var(--text); }
+  .ok { color: var(--ok); }
+  .text p { color: var(--muted); font-size: 18px; margin: 0 0 18px; }
+  .text strong { color: var(--text); }
+  .links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+</style>

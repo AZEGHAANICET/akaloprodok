@@ -1,0 +1,146 @@
+---
+import { SITE } from '../config';
+import { url } from '../lib/posts';
+---
+
+<section class="hero">
+  <div class="stage" data-robot>
+    <canvas aria-label="Interactive 3D robotic arm solving inverse kinematics toward your cursor"></canvas>
+
+    <div class="hud tl mono" aria-hidden="true">
+      <div class="hud-title">LAB://robotics_learning_track</div>
+      <div class="hud-sub">4-DoF arm · analytic IK · lidar 9k pts</div>
+      <div class="mode"><span class="led"></span><span data-tel="mode">BOOTING…</span></div>
+    </div>
+
+    <div class="hud tr mono" aria-hidden="true">
+      <table>
+        <tbody>
+          <tr><th>J1 yaw</th><td data-tel="j1">—</td><td>°</td></tr>
+          <tr><th>J2 shoulder</th><td data-tel="j2">—</td><td>°</td></tr>
+          <tr><th>J3 elbow</th><td data-tel="j3">—</td><td>°</td></tr>
+          <tr><th>J4 wrist</th><td data-tel="j4">—</td><td>°</td></tr>
+        </tbody>
+      </table>
+      <div class="hr"></div>
+      <table>
+        <tbody>
+          <tr><th>TCP x</th><td data-tel="x">—</td><td>m</td></tr>
+          <tr><th>TCP y</th><td data-tel="y">—</td><td>m</td></tr>
+          <tr><th>TCP z</th><td data-tel="z">—</td><td>m</td></tr>
+          <tr><th>|e|</th><td data-tel="err">—</td><td>mm</td></tr>
+          <tr><th>|v|</th><td data-tel="vel">—</td><td>m/s</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="hud br mono" aria-hidden="true"><span data-tel="fps">--</span> FPS · WebGL2</div>
+    <div class="hint mono" aria-hidden="true">↖ move your cursor — the arm will track it</div>
+  </div>
+
+  <div class="copy wrap">
+    <div class="reveal" style="animation-delay:.1s">
+      <span class="eyebrow">{SITE.role}</span>
+    </div>
+    <h1 class="reveal" style="animation-delay:.2s">
+      <span class="brand">{SITE.name}</span>
+      <span class="line">Data <i>→</i> Models <i>→</i> Agents <i>→</i> <em>Action</em><span class="blink">_</span></span>
+    </h1>
+    <p class="lead reveal" style="animation-delay:.3s">{SITE.tagline}</p>
+    <div class="cta reveal" style="animation-delay:.4s">
+      <a class="btn primary" href={url("/blog")}>Read the logs →</a>
+      <a class="btn" href={url("/about")}>// whoami</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { mountRobotScene } from '../scripts/robot-scene';
+  const el = document.querySelector<HTMLElement>('[data-robot]');
+  if (el) {
+    try {
+      mountRobotScene(el);
+    } catch (err) {
+      el.classList.add('no-webgl');
+      console.warn('WebGL unavailable', err);
+    }
+  }
+</script>
+
+<style>
+  .hero { position: relative; min-height: calc(100vh - 60px); display: flex; align-items: flex-end; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .stage { position: absolute; inset: 0; }
+  .stage canvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
+  .stage.no-webgl canvas { display: none; }
+  .stage::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, rgba(7,9,12,.92) 0%, rgba(7,9,12,.55) 38%, transparent 62%),
+      linear-gradient(0deg, rgba(7,9,12,.95) 0%, transparent 35%);
+  }
+
+  .hud { position: absolute; z-index: 2; font-size: 11px; color: var(--muted); letter-spacing: .04em; pointer-events: none; }
+  .tl { top: 24px; left: 24px; }
+  .hud-title { color: var(--text); font-weight: 600; }
+  .hud-sub { color: var(--dim); margin-top: 2px; }
+  .mode { margin-top: 10px; display: flex; align-items: center; gap: 8px; color: var(--signal); }
+  .led { width: 6px; height: 6px; background: var(--signal); box-shadow: 0 0 8px var(--signal); }
+  [data-mode='track'] .mode { color: var(--accent); }
+  [data-mode='track'] .led { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+
+  .tr {
+    top: 24px; right: 24px;
+    background: rgba(10, 14, 19, .72);
+    border: 1px solid var(--line);
+    padding: 12px 14px;
+    backdrop-filter: blur(6px);
+    min-width: 210px;
+  }
+  .tr table { border-collapse: collapse; width: 100%; }
+  .tr th { text-align: left; font-weight: 400; color: var(--dim); padding: 1px 12px 1px 0; }
+  .tr td { text-align: right; color: var(--text); font-variant-numeric: tabular-nums; white-space: pre; }
+  .tr td:last-child { color: var(--dim); padding-left: 6px; text-align: left; width: 26px; }
+  .hr { height: 1px; background: var(--line); margin: 8px 0; }
+  .br { right: 24px; bottom: 20px; color: var(--dim); }
+  .hint { position: absolute; z-index: 2; right: 24px; bottom: 44px; font-size: 11px; color: var(--accent); opacity: .8; pointer-events: none; }
+
+  .copy { position: relative; z-index: 3; padding: 0 0 88px; pointer-events: none; }
+  .copy a { pointer-events: auto; }
+  h1 { margin: 22px 0 0; }
+  .brand {
+    display: block;
+    font-size: clamp(48px, 9vw, 120px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: .92;
+    background: linear-gradient(100deg, #ffffff 0%, #d8dfe9 45%, var(--signal) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 60px rgba(94, 230, 208, .15);
+  }
+  .line { display: block; margin-top: 18px; font-size: clamp(20px, 2.6vw, 30px); font-weight: 500; color: var(--muted); }
+  .line i { font-style: normal; color: var(--dim); }
+  .line em { font-style: normal; color: var(--accent); }
+  .lead { max-width: 520px; color: var(--muted); font-size: 18px; margin: 20px 0 32px; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  @media (max-width: 860px) {
+    .hero { flex-direction: column; align-items: stretch; min-height: auto; }
+    .stage { position: relative; inset: auto; height: 62vh; min-height: 380px; max-height: 560px; }
+    .stage::after { background: linear-gradient(0deg, var(--bg) 0%, transparent 30%); }
+    .tr, .hint, .hud-sub, .br { display: none; }
+    .tl { top: 14px; left: 16px; }
+    .br { right: 16px; bottom: 14px; }
+    .copy { margin-top: -40px; padding-bottom: 64px; }
+    .lead { font-size: 16px; }
+  }
+  @media (max-width: 480px) {
+    .brand { font-size: 12.4vw; }
+    .cta { flex-direction: column; }
+    .cta .btn { justify-content: center; white-space: nowrap; }
+  }
+</style>
